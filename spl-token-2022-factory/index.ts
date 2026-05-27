@@ -28,24 +28,21 @@ import {
 } from '@solana/spl-token-metadata';
 import * as fs from 'fs';
 
-// ============================================================================
-// CONFIGURACIÓN INICIAL
-// ============================================================================
-
-// 1. Conexión a la red (Usa devnet para probar tu hook "toastify")
-const connection = new Connection(clusterApiUrl('devnet'), 'confirmed');
+// 1. Conexión a la red 
+const connection = new Connection(clusterApiUrl("devnet"), 'confirmed');
 
 // 2. Cargar la wallet que pagará la transacción y será la autoridad temporal de minteo
 // (Asegúrate de tener un archivo wallet.json con tu keypair local)
 const secretKeyString = fs.readFileSync('wallet.json', 'utf8');
 const secretKey = Uint8Array.from(JSON.parse(secretKeyString));
+// Dev Wallet Local (Usando en este momento) (./wallet.json) = 5SvwGX5zThJNCsU5FMkDrWE8SEUXnXZD2n9wbWVS3EBf
 const payer = Keypair.fromSecretKey(secretKey);
 
 // 3. Generar una nueva cuenta para el Mint del Token YESHUA
 const mintKeypair = Keypair.generate();
 
-// 4. El Program ID de tu Transfer Hook desplegado (Reemplaza con el tuyo)
-const TRANSFER_HOOK_PROGRAM_ID = new PublicKey("4PyRe1d8PEbsWcVF9yjPpux9xdiFHErVPYHXKTsG18HJ");
+// 4. El Program ID de tu Transfer Hook desplegado (
+const TRANSFER_HOOK_PROGRAM_ID = new PublicKey("8rGqBzgwJGqrbzz5yfDq1civ99mHfYNwdQUntnjAQX83");
 
 // 5. Parámetros estrictos del Tokenomics de YESHUA
 const DECIMALS = 9; // 
@@ -53,12 +50,13 @@ const DECIMALS = 9; //
 // 6. Parámetros de Metadata del Token
 const TOKEN_NAME = "YESHUA";
 const TOKEN_SYMBOL = "YESHUA";
-const TOKEN_URI = "https://raw.githubusercontent.com/solana-developers/program-examples/new-token-extensions/tokens/tokens-22/metadata.json"; // Reemplazar con tu JSON real de metadata/imagen
+const TOKEN_URI = "https://example.com/metadata.json"; // Reemplazar con tu JSON real de metadata/imagen
 
 // 7. Parámetros de Emisión (Mint) y Transferencia
 const MINT_AMOUNT_TOKENS = 2300000000n; // 2.3 Billones de tokens a mintear
+// Puede ser cualquier wallet
 const DESTINATION_WALLET = new PublicKey("4Uoi3NxSQbp8dFqumxHxgXzJiEXvN5VvGCtUGTNuwAW6"); // Dirección de destino proporcionada
-const TRANSFER_AMOUNT_TOKENS = 2300000000n; // Cantidad a transferir a la wallet de destino (ej: 1 Millón)
+const TRANSFER_AMOUNT_TOKENS = 46000000n; // Cantidad a transferir a la wallet de destino (ej: 1 Millón)
 
 async function createTokenWithHook() {
     console.log("\n=============================================================================");
@@ -223,7 +221,7 @@ async function createTokenWithHook() {
             payer,
             mintKeypair.publicKey,
             payer.publicKey,
-            undefined,
+            true, // allowOwnerOffCurve = true
             'confirmed',
             undefined,
             TOKEN_2022_PROGRAM_ID
@@ -261,7 +259,7 @@ async function createTokenWithHook() {
                 payer,
                 mintKeypair.publicKey,
                 DESTINATION_WALLET,
-                undefined,
+                true, // allowOwnerOffCurve = true
                 'confirmed',
                 undefined,
                 TOKEN_2022_PROGRAM_ID

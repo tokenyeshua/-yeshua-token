@@ -37,7 +37,7 @@ yeshua-token/
     │       └── src/
     │           └── lib.rs        # Programa del Transfer Hook y lista de exenciones hardcodeada
     ├── tests/
-    │   └── wallet-cap-transfer-hook.ts  # Suite de pruebas unitarias exhaustivas en localnet
+    │   └── wallet-cap-transfer-hook.ts  # Suite de pruebas unitarias
     └── Anchor.toml               # Configuración del entorno de desarrollo de Anchor
 ```
 
@@ -53,6 +53,16 @@ Si $\text{Balance Futuro} > 46,000,000$ $YESHUA, la transferencia es **revertida
 ### 🛡️ Wallets Exentas (Hardcodeadas en `lib.rs`)
 1. **Payer / Deployer Wallet (`5SvwGX5zThJNCsU5FMkDrWE8SEUXnXZD2n9wbWVS3EBf`):** Permite realizar la emisión (minting) completa del suministro de 2.3B y su subsecuente distribución inicial.
 2. **Destination Wallet / Fundación (`4Uoi3NxSQbp8dFqumxHxgXzJiEXvN5VvGCtUGTNuwAW6`):** Bóveda multisig que recibe el suministro inicial para el fondeo de contratos de preventa, pools de liquidez y recompensas.
+
+> [!WARNING]
+> **ADVERTENCIA DE SEGURIDAD / DIRECCIONES DE EJEMPLO:**
+> Las billeteras y claves públicas mencionadas anteriormente y configuradas en el código fuente actual son únicamente **placeholders de ejemplo** para propósitos de pruebas y desarrollo en Devnet.
+> 
+> **Antes de realizar el despliegue en Mainnet (Producción), estas direcciones DEBEN ser modificadas** por las direcciones reales de Project Yeshua y el cliente final en:
+> * El smart contract en Rust: [lib.rs](file:///home/Yeshua Contributors/Dev/work/Project Yeshua-token-project/repos/yeshua-token/wallet-cap-transfer-hook/programs/wallet-cap-transfer-hook/src/lib.rs#L20-L28) (dentro de la constante `EXEMPT_ACCOUNTS`).
+> * El script de la factoría: [index.ts](file:///home/Yeshua Contributors/Dev/work/Project Yeshua-token-project/repos/yeshua-token/spl-token-2022-factory/index.ts#L60) (constante `DESTINATION_WALLET`).
+> 
+> El uso de las billeteras de ejemplo en un entorno real de producción provocará fallos operacionales catastróficos o la asignación errónea de fondos.
 
 ---
 
@@ -76,7 +86,7 @@ Esto generará los artefactos compilados, la definición IDL y el archivo ejecut
 ---
 
 ### 2. Ejecución de Pruebas Unitarias
-El proyecto cuenta con una suite completa de pruebas automatizadas en Mocha/TypeScript que levanta un validador local de Solana, crea el token, mintea los 2.3B a la wallet exenta, realiza transferencias masivas y comprueba las restricciones y bloqueos del 2% para wallets normales.
+El proyecto cuenta con una suite completa de pruebas automatizadas en Mocha/TypeScript que crea el token, mintea los 2.3B a la wallet exenta, realiza transferencias masivas y comprueba las restricciones y bloqueos del 2% para wallets normales.
 
 Para ejecutar los tests:
 ```bash

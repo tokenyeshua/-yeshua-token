@@ -20,6 +20,8 @@ import {
     getOrCreateAssociatedTokenAccount,
     mintTo,
     transferCheckedWithTransferHook,
+    setAuthority,
+    AuthorityType,
 } from '@solana/spl-token';
 import {
     pack,
@@ -166,8 +168,8 @@ async function createTokenWithHook() {
         createInitializeMintInstruction(
             mintKeypair.publicKey,
             DECIMALS,
-            payer.publicKey, // Mint Authority (La revocaremos después de mintear los 2.3B)
-            null, // Freeze Authority revocada desde el día 0, enviando 'null' 
+            payer.publicKey, // Mint Authority (La revocaremos después de mintear y transferir)
+            payer.publicKey, // Freeze Authority (La revocaremos después de mintear y transferir)
             TOKEN_2022_PROGRAM_ID
         ),
 
@@ -284,6 +286,39 @@ async function createTokenWithHook() {
             console.log(`¡Transferencia realizada con éxito!`);
             console.log(`Firma de la transferencia: ${transferTxSig}`);
             console.log(`Verificar transferencia en Explorer: https://explorer.solana.com/tx/${transferTxSig}?cluster=devnet`);
+
+            console.log("\n=============================================================================");
+            console.log("             REVOCANDO AUTORIDADES (MINT Y FREEZE) POST-TRANSFERENCIA");
+            console.log("=============================================================================");
+
+            console.log("Revocando Mint Authority permanentemente...");
+            const mintRevokeSig = await setAuthority(
+                connection,
+                payer,
+                mintKeypair.publicKey,
+                payer.publicKey,
+                AuthorityType.MintTokens,
+                null,
+                [],
+                undefined,
+                TOKEN_2022_PROGRAM_ID
+            );
+            console.log(`¡Mint Authority revocada con éxito! Firma: ${mintRevokeSig}`);
+
+            console.log("Revocando Freeze Authority permanentemente...");
+            const freezeRevokeSig = await setAuthority(
+                connection,
+                payer,
+                mintKeypair.publicKey,
+                payer.publicKey,
+                AuthorityType.FreezeAccount,
+                null,
+                [],
+                undefined,
+                TOKEN_2022_PROGRAM_ID
+            );
+            console.log(`¡Freeze Authority revocada con éxito! Firma: ${freezeRevokeSig}`);
+            console.log("=============================================================================\n");
         } catch (transferError: any) {
             console.warn("\n[!] INFO: La transferencia no pudo completarse en la simulación.");
             console.warn(`Razón: Tu programa de Transfer Hook (${TRANSFER_HOOK_PROGRAM_ID.toBase58()}) aún no está desplegado en Devnet.`);

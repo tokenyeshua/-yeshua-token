@@ -126,5 +126,14 @@ De acuerdo con el Whitepaper y las especificaciones técnicas del proyecto, las 
 
 ---
 
+## 📌 Pendientes Importantes
+
+> [!IMPORTANT]
+> **Tareas Pendientes para Producción:**
+> 1. **Completar Metadata (Logo y JSON):** Solo quedaría subir tanto el logo como el archivo `metadata.json` en algún servidor para completar su metadata.
+> 2. **Configuración de Whitelist en Producción:** En el momento más cercano a desplegar en producción, agregar las wallets definitivas a la whitelist para actualizar lo relacionado al Transfer hook y que este módulo del proyecto quede al 100%.
+
+---
+
 ## ⚖️ Licencia y Propiedad
 Código propiedad exclusiva de **Project Yeshua contributors** Desarrollado profesionalmente por **Yeshua Contributors** bajo los estándares de confidencialidad del contrato y NDA vigentes (2026).

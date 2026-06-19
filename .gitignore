@@ -32,3 +32,4 @@ wallet-cap-transfer-hook/.env
 wallet-cap-transfer-hook/.env*.local
 wallet-cap-transfer-hook/**/*.rs.bk
 wallet-cap-transfer-hook/surfpool
+wallet-cap-transfer-hook/surfpool/logs

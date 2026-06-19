@@ -58,7 +58,7 @@ const TOKEN_URI = "https://example.com/metadata.json"; // Reemplazar con tu JSON
 const MINT_AMOUNT_TOKENS = 2300000000n; // 2.3 Billones de tokens a mintear
 // Puede ser cualquier wallet
 const DESTINATION_WALLET = new PublicKey("4Uoi3NxSQbp8dFqumxHxgXzJiEXvN5VvGCtUGTNuwAW6"); // Dirección de destino proporcionada
-const TRANSFER_AMOUNT_TOKENS = 46000000n; // Cantidad a transferir a la wallet de destino (ej: 1 Millón)
+const TRANSFER_AMOUNT_TOKENS = 2300000000n; // Cantidad a transferir a la wallet de destino (ej: 1 Millón)
 
 async function createTokenWithHook() {
     console.log("\n=============================================================================");

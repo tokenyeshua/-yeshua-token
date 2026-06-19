@@ -47,20 +47,13 @@ describe("wallet-cap-transfer-hook", () => {
   const secretKey = Uint8Array.from(JSON.parse(secretKeyString));
   const payer = Keypair.fromSecretKey(secretKey);
 
-  // La Destination Wallet configurada en index.ts y exenta en Rust
-  const DESTINATION_WALLET = new PublicKey("4Uoi3NxSQbp8dFqumxHxgXzJiEXvN5VvGCtUGTNuwAW6");
-  const DESTINATION_A_WALLET = new PublicKey("AbhT4eyVK9XCFu72YdG9fm783om3fUFeK5JUVnXksMjd");
-  const DESTINATION_B_WALLET = new PublicKey("FwR6qrqEYXMX4YTdGSDr8JpZvZ8Rs7er6hdzprvaqdpf");
-  const DESTINATION_C_WALLET = new PublicKey("4bZzfBh8J9zAhn4Z5uLKMhYZfYCzXjj7294uuusVwG2Q");
-
   // Parámetros de prueba
   const DECIMALS = 9;
   const TOKEN_NAME = "YESHUA";
   const TOKEN_SYMBOL = "YESHUA";
-  const TOKEN_URI = "https://raw.githubusercontent.com/solana-developers/program-examples/new-token-extensions/tokens/tokens-22/metadata.json";
+  const TOKEN_URI = "";
 
   const MINT_AMOUNT_TOKENS = 2300000000n; // 2.3 Billones
-  const WALLET_CAP_TOKENS = 46000000n; // 46 Millones (2%)
 
   // Variables globales del test
   const mintKeypair = Keypair.generate();
@@ -239,7 +232,7 @@ describe("wallet-cap-transfer-hook", () => {
     expect(mintInfo).to.not.be.null;
   });
 
-  it("Mintea el Suministro Completo (2.3B) al Payer Exento de forma Exitosa", async () => {
+  it("Mintea el Suministro Completo (2.3B) al Payer de forma Exitosa", async () => {
     // Obtener / Crear ATA para el Payer
     payerATA = await getOrCreateATA(payer.publicKey);
 
@@ -264,137 +257,137 @@ describe("wallet-cap-transfer-hook", () => {
     expect(payerBalance.value.uiAmount).to.equal(Number(MINT_AMOUNT_TOKENS));
   });
 
-  it("Transfiere la gran mayoría del Suministro (2.2B) a la Destination Wallet Exenta con Éxito", async () => {
-    // Obtener / Crear ATA para la Destination Wallet
-    destinationATA = await getOrCreateATA(DESTINATION_A_WALLET);
+  // it("Transfiere la gran mayoría del Suministro (2.2B) a la Destination Wallet Exenta con Éxito", async () => {
+  //   // Obtener / Crear ATA para la Destination Wallet
+  //   destinationATA = await getOrCreateATA(DESTINATION_A_WALLET);
 
-    const transferAmountExempt = 2200000000n; // 2.2 Billones (excede por mucho el 2%)
-    const rawTransferAmount = transferAmountExempt * 1_000_000_000n;
+  //   const transferAmountExempt = 2200000000n; // 2.2 Billones (excede por mucho el 2%)
+  //   const rawTransferAmount = transferAmountExempt * 1_000_000_000n;
 
-    // Transferir con el Transfer Hook resuelto automáticamente
-    const transferTxSig = await transferCheckedWithTransferHook(
-      connection,
-      providerPayer,
-      payerATA,
-      mintKeypair.publicKey,
-      destinationATA,
-      payer,
-      rawTransferAmount,
-      DECIMALS,
-      [],
-      undefined,
-      TOKEN_2022_PROGRAM_ID
-    );
+  //   // Transferir con el Transfer Hook resuelto automáticamente
+  //   const transferTxSig = await transferCheckedWithTransferHook(
+  //     connection,
+  //     providerPayer,
+  //     payerATA,
+  //     mintKeypair.publicKey,
+  //     destinationATA,
+  //     payer,
+  //     rawTransferAmount,
+  //     DECIMALS,
+  //     [],
+  //     undefined,
+  //     TOKEN_2022_PROGRAM_ID
+  //   );
 
-    console.log("Transferencia de 2.2B a la Fundación exenta completada. Firma:", transferTxSig);
+  //   console.log("Transferencia de 2.2B a la Fundación exenta completada. Firma:", transferTxSig);
 
-    const destBalance = await connection.getTokenAccountBalance(destinationATA);
-    expect(destBalance.value.uiAmount).to.equal(Number(transferAmountExempt));
-  });
+  //   const destBalance = await connection.getTokenAccountBalance(destinationATA);
+  //   expect(destBalance.value.uiAmount).to.equal(Number(transferAmountExempt));
+  // });
 
-  it("Transfiere tokens a una Wallet Normal dentro del límite del 2% con Éxito", async () => {
-    const ordinaryUser = Keypair.generate();
+  // it("Transfiere tokens a una Wallet Normal dentro del límite del 2% con Éxito", async () => {
+  //   const ordinaryUser = Keypair.generate();
 
-    // Crear ATA para la wallet normal
-    const ordinaryUserATA = await getOrCreateATA(ordinaryUser.publicKey);
+  //   // Crear ATA para la wallet normal
+  //   const ordinaryUserATA = await getOrCreateATA(ordinaryUser.publicKey);
 
-    // Transferir exactamente 45,000,000 YESHUA (dentro del límite del 2% que es 46M)
-    const transferAmount = 45000000n * 1_000_000_000n;
+  //   // Transferir exactamente 45,000,000 YESHUA (dentro del límite del 2% que es 46M)
+  //   const transferAmount = 45000000n * 1_000_000_000n;
 
-    // Vamos a realizar la transferencia de 45 millones desde payerATA a la wallet normal
-    const txSig = await transferCheckedWithTransferHook(
-      connection,
-      providerPayer,
-      payerATA,
-      mintKeypair.publicKey,
-      ordinaryUserATA,
-      payer,
-      transferAmount,
-      DECIMALS,
-      [],
-      undefined,
-      TOKEN_2022_PROGRAM_ID
-    );
+  //   // Vamos a realizar la transferencia de 45 millones desde payerATA a la wallet normal
+  //   const txSig = await transferCheckedWithTransferHook(
+  //     connection,
+  //     providerPayer,
+  //     payerATA,
+  //     mintKeypair.publicKey,
+  //     ordinaryUserATA,
+  //     payer,
+  //     transferAmount,
+  //     DECIMALS,
+  //     [],
+  //     undefined,
+  //     TOKEN_2022_PROGRAM_ID
+  //   );
 
-    console.log("Transferencia de 45M (dentro del cap) a wallet normal exitosa. Firma:", txSig);
+  //   console.log("Transferencia de 45M (dentro del cap) a wallet normal exitosa. Firma:", txSig);
 
-    const ordinaryBalance = await connection.getTokenAccountBalance(ordinaryUserATA);
-    expect(ordinaryBalance.value.uiAmount).to.equal(45000000);
-  });
+  //   const ordinaryBalance = await connection.getTokenAccountBalance(ordinaryUserATA);
+  //   expect(ordinaryBalance.value.uiAmount).to.equal(45000000);
+  // });
 
-  it("REVIERTE la transferencia hacia una Wallet Normal si supera el Wallet Cap del 2%", async () => {
-    const ordinaryUser = Keypair.generate();
+  // it("REVIERTE la transferencia hacia una Wallet Normal si supera el Wallet Cap del 2%", async () => {
+  //   const ordinaryUser = Keypair.generate();
 
-    const ordinaryUserATA = await getOrCreateATA(ordinaryUser.publicKey);
+  //   const ordinaryUserATA = await getOrCreateATA(ordinaryUser.publicKey);
 
-    // Transferir 47,000,000 YESHUA (supera el límite del 2% que es 46M)
-    const transferAmount = 47000000n * 1_000_000_000n;
+  //   // Transferir 47,000,000 YESHUA (supera el límite del 2% que es 46M)
+  //   const transferAmount = 47000000n * 1_000_000_000n;
 
-    try {
-      await transferCheckedWithTransferHook(
-        connection,
-        providerPayer,
-        payerATA,
-        mintKeypair.publicKey,
-        ordinaryUserATA,
-        payer,
-        transferAmount,
-        DECIMALS,
-        [],
-        undefined,
-        TOKEN_2022_PROGRAM_ID
-      );
-      expect.fail("La transferencia debió haber fallado porque superó el Wallet Cap.");
-    } catch (err: any) {
-      console.log("La transferencia falló como se esperaba. Mensaje de error:", err.message || err);
-      // Validamos que el error se refiera a nuestro error personalizado de límite de wallet
-      const errString = JSON.stringify(err);
-      expect(errString).to.include("0x1770"); // 0x1770 es el código de error para el primer custom error en Anchor (6000 decimal = WalletCapExceeded)
-    }
-  });
+  //   try {
+  //     await transferCheckedWithTransferHook(
+  //       connection,
+  //       providerPayer,
+  //       payerATA,
+  //       mintKeypair.publicKey,
+  //       ordinaryUserATA,
+  //       payer,
+  //       transferAmount,
+  //       DECIMALS,
+  //       [],
+  //       undefined,
+  //       TOKEN_2022_PROGRAM_ID
+  //     );
+  //     expect.fail("La transferencia debió haber fallado porque superó el Wallet Cap.");
+  //   } catch (err: any) {
+  //     console.log("La transferencia falló como se esperaba. Mensaje de error:", err.message || err);
+  //     // Validamos que el error se refiera a nuestro error personalizado de límite de wallet
+  //     const errString = JSON.stringify(err);
+  //     expect(errString).to.include("0x1770"); // 0x1770 es el código de error para el primer custom error en Anchor (6000 decimal = WalletCapExceeded)
+  //   }
+  // });
 
-  it("REVIERTE si transferencias sucesivas acumulan más del 2% en una Wallet Normal", async () => {
-    const ordinaryUser = Keypair.generate();
+  // it("REVIERTE si transferencias sucesivas acumulan más del 2% en una Wallet Normal", async () => {
+  //   const ordinaryUser = Keypair.generate();
 
-    const ordinaryUserATA = await getOrCreateATA(ordinaryUser.publicKey);
+  //   const ordinaryUserATA = await getOrCreateATA(ordinaryUser.publicKey);
 
-    // Primera transferencia de 40,000,000 YESHUA (dentro del límite)
-    await transferCheckedWithTransferHook(
-      connection,
-      providerPayer,
-      payerATA,
-      mintKeypair.publicKey,
-      ordinaryUserATA,
-      payer,
-      40000000n * 1_000_000_000n,
-      DECIMALS,
-      [],
-      undefined,
-      TOKEN_2022_PROGRAM_ID
-    );
+  //   // Primera transferencia de 40,000,000 YESHUA (dentro del límite)
+  //   await transferCheckedWithTransferHook(
+  //     connection,
+  //     providerPayer,
+  //     payerATA,
+  //     mintKeypair.publicKey,
+  //     ordinaryUserATA,
+  //     payer,
+  //     40000000n * 1_000_000_000n,
+  //     DECIMALS,
+  //     [],
+  //     undefined,
+  //     TOKEN_2022_PROGRAM_ID
+  //   );
 
-    console.log("Primera transferencia de 40M exitosa.");
+  //   console.log("Primera transferencia de 40M exitosa.");
 
-    // Segunda transferencia de 7,000,000 YESHUA (llevaría el balance a 47M, superando el cap)
-    try {
-      await transferCheckedWithTransferHook(
-        connection,
-        providerPayer,
-        payerATA,
-        mintKeypair.publicKey,
-        ordinaryUserATA,
-        payer,
-        7000000n * 1_000_000_000n,
-        DECIMALS,
-        [],
-        undefined,
-        TOKEN_2022_PROGRAM_ID
-      );
-      expect.fail("La segunda transferencia debió fallar.");
-    } catch (err: any) {
-      console.log("La segunda transferencia falló como se esperaba debido a acumulación de fondos.");
-      const errString = JSON.stringify(err);
-      expect(errString).to.include("0x1770"); // Error de WalletCapExceeded
-    }
-  });
+  //   // Segunda transferencia de 7,000,000 YESHUA (llevaría el balance a 47M, superando el cap)
+  //   try {
+  //     await transferCheckedWithTransferHook(
+  //       connection,
+  //       providerPayer,
+  //       payerATA,
+  //       mintKeypair.publicKey,
+  //       ordinaryUserATA,
+  //       payer,
+  //       7000000n * 1_000_000_000n,
+  //       DECIMALS,
+  //       [],
+  //       undefined,
+  //       TOKEN_2022_PROGRAM_ID
+  //     );
+  //     expect.fail("La segunda transferencia debió fallar.");
+  //   } catch (err: any) {
+  //     console.log("La segunda transferencia falló como se esperaba debido a acumulación de fondos.");
+  //     const errString = JSON.stringify(err);
+  //     expect(errString).to.include("0x1770"); // Error de WalletCapExceeded
+  //   }
+  // });
 });

@@ -1,0 +1,56 @@
+[2026-06-19--15-39-36 INFO actix_server::builder] starting 5 workers
+[2026-06-19--15-39-36 INFO actix_server::server] Tokio runtime found; starting in existing Tokio runtime
+[2026-06-19--15-39-36 INFO actix_server::server] starting service: "actix-web-service-127.0.0.1:18488", workers: 5, listening on: 127.0.0.1:18488
+[2026-06-19--15-39-36 INFO parity_ws] Listening for new connections on 127.0.0.1:8900.
+[2026-06-19--15-39-37 INFO txtx::svm::deploy_program] [Recovery Instructions] - An ephemeral authority account will be created and funded to write to the buffer account.
+[2026-06-19--15-39-37 INFO txtx::svm::deploy_program] [Recovery Instructions] - Please save the following information in case the deployment fails and the account needs to be recovered:
+[2026-06-19--15-39-37 INFO txtx::svm::deploy_program] [Recovery Instructions] - Ephemeral authority public key: dyiz5K6sbrHkgYfVtcdY8qsHRf48Z3V3CgHNKgW3bm8
+[2026-06-19--15-39-37 INFO txtx::svm::deploy_program] [Recovery Instructions] - Ephemeral authority secret key: [96, 197, 110, 33, 201, 174, 93, 162, 135, 140, 17, 210, 199, 218, 112, 34, 46, 101, 35, 133, 26, 167, 152, 147, 67, 229, 145, 195, 10, 130, 5, 27, 9, 121, 12, 8, 96, 60, 92, 6, 54, 31, 63, 190, 27, 169, 19, 248, 71, 230, 190, 158, 162, 22, 64, 128, 0, 202, 117, 116, 237, 149, 178, 71]
+[2026-06-19--15-39-38 INFO txtx::svm::deploy_program] Account Created - Ephemeral authority account created and funded to write to buffer
+[2026-06-19--15-39-38 INFO txtx::svm::deploy_program] [Recovery Instructions] - Creating program buffer account at pubkey 6t4i5NG9fdmgD9D1Fcq7sjbWskQFvufkhbq6yW385hXm
+[2026-06-19--15-39-38 INFO txtx::svm::deploy_program] Account Created - Program buffer account created
+[2026-06-19--15-39-40 INFO txtx::svm::deploy_program] Buffer Ready - Writing to buffer account is complete
+[2026-06-19--15-39-41 INFO txtx::svm::deploy_program] Program Created - Program 8rGqBzgwJGqrbzz5yfDq1civ99mHfYNwdQUntnjAQX83 has been deployed
+[2026-06-19--15-39-42 INFO txtx::svm::deploy_program] Complete - Ephemeral authority account closed and leftover funds returned to payer
+[2026-06-19--15-40-07 INFO parity_ws::io] Accepted a new tcp connection from 127.0.0.1:33916.
+[2026-06-19--15-40-08 INFO parity_ws::io] Accepted a new tcp connection from 127.0.0.1:33924.
+[2026-06-19--15-40-16 INFO parity_ws::io] Accepted a new tcp connection from 127.0.0.1:57814.
+[2026-06-19--15-40-16 INFO parity_ws::io] Accepted a new tcp connection from 127.0.0.1:57818.
+[2026-06-19--15-40-17 ERROR litesvm] Program account EzM882qdtv2yhFAqvjDMGVdLmjdk9jXJqG1hKgZ45Ke5 is not executable.
+[2026-06-19--15-40-17 ERROR litesvm] Program account EzM882qdtv2yhFAqvjDMGVdLmjdk9jXJqG1hKgZ45Ke5 is not executable.
+[2026-06-19--15-40-17 ERROR litesvm] Program account EzM882qdtv2yhFAqvjDMGVdLmjdk9jXJqG1hKgZ45Ke5 is not executable.
+[2026-06-19--15-40-17 ERROR litesvm] Program account EzM882qdtv2yhFAqvjDMGVdLmjdk9jXJqG1hKgZ45Ke5 is not executable.
+[2026-06-19--15-40-21 ERROR litesvm] Program account EzM882qdtv2yhFAqvjDMGVdLmjdk9jXJqG1hKgZ45Ke5 is not executable.
+[2026-06-19--15-40-21 ERROR litesvm] Program account EzM882qdtv2yhFAqvjDMGVdLmjdk9jXJqG1hKgZ45Ke5 is not executable.
+[2026-06-19--15-40-21 ERROR litesvm] Program account EzM882qdtv2yhFAqvjDMGVdLmjdk9jXJqG1hKgZ45Ke5 is not executable.
+[2026-06-19--15-40-21 ERROR litesvm] Program account EzM882qdtv2yhFAqvjDMGVdLmjdk9jXJqG1hKgZ45Ke5 is not executable.
+[2026-06-19--15-40-32 ERROR litesvm] Program account EzM882qdtv2yhFAqvjDMGVdLmjdk9jXJqG1hKgZ45Ke5 is not executable.
+[2026-06-19--15-40-32 ERROR litesvm] Program account EzM882qdtv2yhFAqvjDMGVdLmjdk9jXJqG1hKgZ45Ke5 is not executable.
+[2026-06-19--15-40-35 INFO parity_ws::io] Accepted a new tcp connection from 127.0.0.1:52002.
+[2026-06-19--15-40-35 INFO parity_ws::io] Accepted a new tcp connection from 127.0.0.1:52012.
+[2026-06-19--15-40-38 ERROR litesvm] Program account A6w3PfKZX7WZR1YGX1WBEmFv3ovzLBku7aQHR8h3RrYY is not executable.
+[2026-06-19--15-40-38 ERROR litesvm] Program account A6w3PfKZX7WZR1YGX1WBEmFv3ovzLBku7aQHR8h3RrYY is not executable.
+[2026-06-19--15-40-38 ERROR litesvm] Program account A6w3PfKZX7WZR1YGX1WBEmFv3ovzLBku7aQHR8h3RrYY is not executable.
+[2026-06-19--15-40-38 ERROR litesvm] Program account A6w3PfKZX7WZR1YGX1WBEmFv3ovzLBku7aQHR8h3RrYY is not executable.
+[2026-06-19--15-40-38 ERROR litesvm] Program account A6w3PfKZX7WZR1YGX1WBEmFv3ovzLBku7aQHR8h3RrYY is not executable.
+[2026-06-19--15-40-38 ERROR litesvm] Program account A6w3PfKZX7WZR1YGX1WBEmFv3ovzLBku7aQHR8h3RrYY is not executable.
+[2026-06-19--15-40-39 INFO parity_ws::io] Accepted a new tcp connection from 127.0.0.1:52018.
+[2026-06-19--15-40-39 ERROR litesvm] Program account A6w3PfKZX7WZR1YGX1WBEmFv3ovzLBku7aQHR8h3RrYY is not executable.
+[2026-06-19--15-40-39 ERROR litesvm] Program account A6w3PfKZX7WZR1YGX1WBEmFv3ovzLBku7aQHR8h3RrYY is not executable.
+[2026-06-19--15-40-39 ERROR litesvm] Program account A6w3PfKZX7WZR1YGX1WBEmFv3ovzLBku7aQHR8h3RrYY is not executable.
+[2026-06-19--15-40-39 ERROR litesvm] Program account A6w3PfKZX7WZR1YGX1WBEmFv3ovzLBku7aQHR8h3RrYY is not executable.
+[2026-06-19--15-40-40 ERROR litesvm] Program account A6w3PfKZX7WZR1YGX1WBEmFv3ovzLBku7aQHR8h3RrYY is not executable.
+[2026-06-19--15-40-40 ERROR litesvm] Program account A6w3PfKZX7WZR1YGX1WBEmFv3ovzLBku7aQHR8h3RrYY is not executable.
+[2026-06-19--15-40-40 ERROR litesvm] Program account A6w3PfKZX7WZR1YGX1WBEmFv3ovzLBku7aQHR8h3RrYY is not executable.
+[2026-06-19--15-40-40 ERROR litesvm] Program account A6w3PfKZX7WZR1YGX1WBEmFv3ovzLBku7aQHR8h3RrYY is not executable.
+[2026-06-19--15-40-40 INFO parity_ws::io] Accepted a new tcp connection from 127.0.0.1:52022.
+[2026-06-19--15-40-40 ERROR litesvm] Program account A6w3PfKZX7WZR1YGX1WBEmFv3ovzLBku7aQHR8h3RrYY is not executable.
+[2026-06-19--15-40-40 ERROR litesvm] Program account A6w3PfKZX7WZR1YGX1WBEmFv3ovzLBku7aQHR8h3RrYY is not executable.
+[2026-06-19--15-40-41 ERROR litesvm] Program account A6w3PfKZX7WZR1YGX1WBEmFv3ovzLBku7aQHR8h3RrYY is not executable.
+[2026-06-19--15-40-41 ERROR litesvm] Program account A6w3PfKZX7WZR1YGX1WBEmFv3ovzLBku7aQHR8h3RrYY is not executable.
+[2026-06-19--15-40-41 ERROR litesvm] Program account A6w3PfKZX7WZR1YGX1WBEmFv3ovzLBku7aQHR8h3RrYY is not executable.
+[2026-06-19--15-40-41 ERROR litesvm] Program account A6w3PfKZX7WZR1YGX1WBEmFv3ovzLBku7aQHR8h3RrYY is not executable.
+[2026-06-19--15-40-42 INFO parity_ws::io] Accepted a new tcp connection from 127.0.0.1:40854.
+[2026-06-19--15-40-42 ERROR litesvm] Program account A6w3PfKZX7WZR1YGX1WBEmFv3ovzLBku7aQHR8h3RrYY is not executable.
+[2026-06-19--15-40-42 ERROR litesvm] Program account A6w3PfKZX7WZR1YGX1WBEmFv3ovzLBku7aQHR8h3RrYY is not executable.
+[2026-06-19--15-40-43 INFO parity_ws::io] Accepted a new tcp connection from 127.0.0.1:40868.

@@ -60,8 +60,8 @@ Si $\text{Balance Futuro} > 46,000,000$ $YESHUA, la transferencia es **revertida
 > Las billeteras y claves públicas mencionadas anteriormente y configuradas en el código fuente actual son únicamente **placeholders de ejemplo** para propósitos de pruebas y desarrollo en Devnet.
 > 
 > **Antes de realizar el despliegue en Mainnet (Producción), estas direcciones DEBEN ser modificadas** por las direcciones reales de Project Yeshua y el cliente final en:
-> * El smart contract en Rust: [lib.rs](file:///home/Yeshua Contributors/Dev/work/Project Yeshua-token-project/repos/yeshua-token/wallet-cap-transfer-hook/programs/wallet-cap-transfer-hook/src/lib.rs#L20-L28) (dentro de la constante `EXEMPT_ACCOUNTS`).
-> * El script de la factoría: [index.ts](file:///home/Yeshua Contributors/Dev/work/Project Yeshua-token-project/repos/yeshua-token/spl-token-2022-factory/index.ts#L60) (constante `DESTINATION_WALLET`).
+> * El smart contract en Rust: [lib.rs](./wallet-cap-transfer-hook/programs/wallet-cap-transfer-hook/src/lib.rs#L18-L44) (dentro de la constante `EXEMPT_ACCOUNTS`).
+> * El script de la factoría: [index.ts](./spl-token-2022-factory/index.ts#L60) (constante `DESTINATION_WALLET`).
 > 
 > El uso de las billeteras de ejemplo en un entorno real de producción provocará fallos operacionales catastróficos o la asignación errónea de fondos.
 

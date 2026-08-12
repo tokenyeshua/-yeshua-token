@@ -1,137 +1,74 @@
-# YESHUA ($YESHUA) — Token & Transfer Hook Protocol
+# YESHUA ($YESHUA) — Token-2022
 
-Este repositorio contiene la arquitectura de smart contracts y scripts de emisión para **$YESHUA**, un utility y governance token de suministro fijo construido sobre la blockchain de **Solana** utilizando el estándar **Token-2022 (Token Extensions)**.
-
-El protocolo incluye un mecanismo anti-especulativo avanzado de **Wallet Cap del 2%** regulado on-chain mediante un **Transfer Hook**, garantizando una distribución equitativa de tokens alineada con los tokenomics del proyecto.
+This repository contains the smart contract issuance script for **$YESHUA**, a fixed-supply utility and governance token built on the **Solana** blockchain using the **Token-2022 (Token Extensions)** standard.
 
 ---
 
-## 📖 Especificaciones del Tokenomics
+## 📖 Tokenomics Specifications
 
-| Parámetro | Valor | Detalle |
+| Parameter | Value | Details |
 | :--- | :--- | :--- |
-| **Nombre / Ticker** | YESHUA / $YESHUA | Identificador único en el ecosistema Solana. |
-| **Suministro Total** | 2,300,000,000 (Fijo) | Representa simbólicamente a cada cristiano en el mundo. |
-| **Decimales** | 9 | Granularidad estándar de Solana (compatible con micropagos). |
-| **Extensiones SPL** | Metadata Pointer + Transfer Hook | Extensiones nativas del estándar Token-2022. |
-| **Wallet Cap** | 2% del suministro (46,000,000) | Límite máximo de posesión de tokens por wallet individual. |
-| **Exclusiones del Cap** | Hardcodeadas en Rust | Exime a la Fundación, Staking, Vesting y Liquidez. |
-| **Autoridades Post-Deploy**| Revocadas Permanentemente | *Mint Authority* y *Freeze Authority* revocadas tras el minteo inicial. |
+| **Name / Ticker** | YESHUA / $YESHUA | Unique identifier in the Solana ecosystem. |
+| **Total Supply** | 2,300,000,000 (Fixed) | Symbolically represents every Christian in the world. |
+| **Decimals** | 9 | Standard Solana granularity (micropayment compatible). |
+| **SPL Extensions** | Metadata Pointer | Native extension of the Token-2022 standard. |
+| **Post-Deploy Authorities**| Permanently Revoked | *Mint Authority* and *Freeze Authority* revoked after initial minting. |
 
 ---
 
-## 📂 Estructura del Repositorio
+## 📂 Repository Structure
 
-El proyecto se divide en dos componentes principales:
+The project is structured as follows:
 
 ```text
 yeshua-token/
-├── spl-token-2022-factory/       # Script en TypeScript para desplegar el token en red
-│   ├── index.ts                  # Lógica de creación de Mint, Metadata e inicialización del Hook
-│   ├── package.json              # Dependencias de Solana Web3 y SPL Token
-│   └── wallet.json               # Keypair de la wallet administradora/temporal
-│
-└── wallet-cap-transfer-hook/     # Smart Contract en Anchor (Rust)
-    ├── programs/
-    │   └── wallet-cap-transfer-hook/
-    │       └── src/
-    │           └── lib.rs        # Programa del Transfer Hook y lista de exenciones hardcodeada
-    ├── tests/
-    │   └── wallet-cap-transfer-hook.ts  # Suite de pruebas unitarias
-    └── Anchor.toml               # Configuración del entorno de desarrollo de Anchor
+└── spl-token-2022-factory/       # TypeScript script to deploy the token on-chain
+    ├── index.ts                  # Mint creation logic, Metadata initialization, and authority revocations
+    ├── package.json              # Solana Web3 and SPL Token dependencies
+    └── wallet.json               # Administrator/temporary keypair wallet
 ```
 
 ---
 
-## 🔒 Detalles del Transfer Hook (Wallet Cap)
+## 🚀 Development and Deployment Guide
 
-Para desincentivar la concentración masiva de tokens (whales) y manipulación del mercado, el Transfer Hook ejecuta una comprobación obligatoria en cada transferencia:
-$$\text{Balance Futuro} = \text{Balance Destino} + \text{Cantidad Transferida}$$
-
-Si $\text{Balance Futuro} > 46,000,000$ $YESHUA, la transferencia es **revertida** con el error personalizado `WalletCapExceeded`, a menos que la cuenta del propietario destino (`destination_token.owner`) esté en la lista estática de excepciones:
-
-### 🛡️ Wallets Exentas (Hardcodeadas en `lib.rs`)
-1. **Payer / Deployer Wallet (`5SvwGX5zThJNCsU5FMkDrWE8SEUXnXZD2n9wbWVS3EBf`):** Permite realizar la emisión (minting) completa del suministro de 2.3B y su subsecuente distribución inicial.
-2. **Destination Wallet / Fundación (`4Uoi3NxSQbp8dFqumxHxgXzJiEXvN5VvGCtUGTNuwAW6`):** Bóveda multisig que recibe el suministro inicial para el fondeo de contratos de preventa, pools de liquidez y recompensas.
-3. **Staking Config PDA (`3qD6KT4kmjGMWusA3dC869zrBZABeN6u6KezpwZGim9w` para ID `EzM882qdtv2yhFAqvjDMGVdLmjdk9jXJqG1hKgZ45Ke5`):** Bóveda autorizada del programa de staking para permitir que el depósito total y las recompensas del pool (368M tokens) superen el límite del 2%.
-
-> [!WARNING]
-> **ADVERTENCIA DE SEGURIDAD / DIRECCIONES DE EJEMPLO:**
-> Las billeteras y claves públicas mencionadas anteriormente y configuradas en el código fuente actual son únicamente **placeholders de ejemplo** para propósitos de pruebas y desarrollo en Devnet.
-> 
-> **Antes de realizar el despliegue en Mainnet (Producción), estas direcciones DEBEN ser modificadas** por las direcciones reales de Project Yeshua y el cliente final en:
-> * El smart contract en Rust: [lib.rs](./wallet-cap-transfer-hook/programs/wallet-cap-transfer-hook/src/lib.rs#L18-L44) (dentro de la constante `EXEMPT_ACCOUNTS`).
-> * El script de la factoría: [index.ts](./spl-token-2022-factory/index.ts#L60) (constante `DESTINATION_WALLET`).
-> 
-> El uso de las billeteras de ejemplo en un entorno real de producción provocará fallos operacionales catastróficos o la asignación errónea de fondos.
+### Prerequisites
+* Node.js (v18 or higher)
+* TypeScript / `ts-node`
 
 ---
 
-## 🚀 Guía de Desarrollo y Pruebas
+### On-Chain Deployment (Factory)
+To deploy the token on **Devnet** or **Mainnet**:
 
-### Requisitos Previos
-* Node.js (v18 o superior)
-* Rust & Solana CLI Tools (v1.18 o superior recomendado)
-* Anchor Framework (v0.30 o superior)
-
----
-
-### 1. Compilación del Smart Contract (Transfer Hook)
-Accede al directorio del smart contract y compila:
-```bash
-cd wallet-cap-transfer-hook
-anchor build
-```
-Esto generará los artefactos compilados, la definición IDL y el archivo ejecutable `.so` en `target/deploy/`.
-
----
-
-### 2. Ejecución de Pruebas Unitarias
-El proyecto cuenta con una suite completa de pruebas automatizadas en Mocha/TypeScript que crea el token, mintea los 2.3B a la wallet exenta, realiza transferencias masivas y comprueba las restricciones y bloqueos del 2% para wallets normales.
-
-Para ejecutar los tests:
-```bash
-cd wallet-cap-transfer-hook
-anchor test
-```
-
-*Nota: Las pruebas simulan el flujo exacto de uso real empleando `@solana/spl-token` y `@solana/web3.js` en concordancia con el script de la factory.*
-
----
-
-### 3. Lanzamiento en Red (Factory)
-Una vez que el smart contract de tu transfer hook ha sido desplegado en **Devnet** o **Mainnet**:
-
-1. Copia la dirección pública del programa desplegado (*Program ID*).
-2. Asegúrate de que esta dirección coincida con la constante `TRANSFER_HOOK_PROGRAM_ID` en `spl-token-2022-factory/index.ts`.
-3. Ejecuta el script de la factoría para desplegar el token en la red:
+1. Navigate to the factory directory and execute the script:
 ```bash
 cd spl-token-2022-factory
 npx ts-node index.ts
 ```
 
-Este script completará automáticamente:
-* La creación del mint y realloc de espacio para metadata.
-* La inicialización de la metadata oficial (Nombre, Ticker, URI).
-* El registro de la cuenta PDA `ExtraAccountMetaList` del Transfer Hook en el Mint.
-* La emisión (mint) del suministro de 2,300,000,000 tokens en la wallet del payer.
-* La revocación de la autoridad de congelamiento (Freeze Authority) desde el bloque 0.
+This script will automatically complete:
+* Mint creation and space reallocation for metadata.
+* Initialization of official metadata (Name, Ticker, URI).
+* Issuance (minting) of the 2,300,000,000 token supply to the payer wallet.
+* Test transfer to the destination wallet.
+* Permanent revocation of Mint Authority and Freeze Authority.
 
 ---
 
-## 🛡️ Acciones de Seguridad Post-Despliegue
+## 🛡️ Post-Deployment Security Actions
 
-De acuerdo con el Whitepaper y las especificaciones técnicas del proyecto, las siguientes acciones deben ejecutarse inmediatamente tras la distribución inicial:
-1. **Revocación permanente de la Mint Authority:** Impide la creación de cualquier token YESHUA adicional en el futuro, haciendo que el suministro de 2.3B sea estrictamente deflacionario o fijo.
-2. **Transferencia del Suministro a Bóvedas PDA:** Transferir los tokens correspondientes al pool de preventa y al staking hacia sus contratos inteligentes de custodia específicos.
+In accordance with the Whitepaper and technical project specifications, the following actions are executed:
+1. **Permanent Revocation of Mint Authority:** Prevents creation of any additional YESHUA tokens in the future, making the 2.3B supply strictly fixed.
+2. **Permanent Revocation of Freeze Authority:** Ensures decentralized token transfers.
+3. **Transfer Supply to PDA Vaults:** Transfer tokens for the presale and staking pools to their respective smart contract custody vaults.
 
 ---
 
-## 📌 Pendientes Importantes
+## 📌 Important Pending Tasks
 
 > [!IMPORTANT]
-> **Tareas Pendientes para Producción:**
-> 1. **Completar Metadata (Logo y JSON):** Solo quedaría subir tanto el logo como el archivo `metadata.json` en algún servidor para completar su metadata.
-> 2. **Configuración de Whitelist en Producción:** En el momento más cercano a desplegar en producción, agregar las wallets definitivas a la whitelist en Rust para actualizar lo relacionado al Transfer hook y que este módulo del proyecto quede al 100%. **Importante:** Incluye la dirección PDA de la configuración del Staking (`staking_config`) derivada a partir del Program ID definitivo del Staking en Mainnet.
+> **Pending Tasks for Production:**
+> 1. **Complete Metadata (Logo and JSON):** Upload the logo and `metadata.json` file to a public server to complete metadata configuration.
 
 ---

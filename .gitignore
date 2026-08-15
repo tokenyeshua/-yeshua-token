@@ -1,0 +1,35 @@
+# ==============================================================================
+# Monorepo Root .gitignore
+# ==============================================================================
+
+# General / IDE and OS files
+.DS_Store
+.vscode/
+.idea/
+
+# ------------------------------------------------------------------------------
+# Subrepo: spl-token-2022-factory
+# ------------------------------------------------------------------------------
+spl-token-2022-factory/node_modules/
+spl-token-2022-factory/wallet.json
+spl-token-2022-factory/*keypair.json
+spl-token-2022-factory/id.json
+spl-token-2022-factory/.env
+spl-token-2022-factory/.env*.local
+
+# ------------------------------------------------------------------------------
+# Subrepo: wallet-cap-transfer-hook
+# ------------------------------------------------------------------------------
+wallet-cap-transfer-hook/.anchor/
+wallet-cap-transfer-hook/target/
+wallet-cap-transfer-hook/node_modules/
+wallet-cap-transfer-hook/test-ledger/
+wallet-cap-transfer-hook/.yarn/
+wallet-cap-transfer-hook/wallet.json
+wallet-cap-transfer-hook/*keypair.json
+wallet-cap-transfer-hook/id.json
+wallet-cap-transfer-hook/.env
+wallet-cap-transfer-hook/.env*.local
+wallet-cap-transfer-hook/**/*.rs.bk
+wallet-cap-transfer-hook/.surfpool
+wallet-cap-transfer-hook/.surfpool/logs
